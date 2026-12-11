@@ -1,0 +1,15 @@
+.tl-body {
+  font-size: 16px;
+}
+
+.tl-body.elementor-template-canvas {
+  margin: 0;
+}
+
+.tl-page [class*="elementor-widget-trafitambo-"] {
+  min-width: 0;
+}
+
+.tl-page [class*="elementor-widget-trafitambo-"] :where(figure img) {
+  border-radius: inherit;
+}

@@ -1,0 +1,25 @@
+# Version only the project's source and documentation.
+/*
+!/.github/
+!/.gitignore
+!/.gitattributes
+!/AGENTS.md
+!/README.md
+!/docs/
+!/scripts/
+!/wp-content/
+/wp-content/*
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/trafitambo-landing/
+
+# Environment configuration and local output.
+**/.env
+**/.env.*
+**/.DS_Store
+**/Thumbs.db
+**/*.sql
+**/*.sql.gz
+**/*.zip
+**/*.log
+**/node_modules/

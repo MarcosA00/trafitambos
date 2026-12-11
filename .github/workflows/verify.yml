@@ -1,0 +1,29 @@
+name: Validar y empaquetar Trafitambo Landing
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar PHP y JavaScript
+        run: |
+          find wp-content/plugins/trafitambo-landing -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
+          find wp-content/plugins/trafitambo-landing/assets -type f -name '*.js' -print0 | xargs -0 -n 1 node --check
+          node --check scripts/package-plugin.cjs
+      - name: Crear ZIP desde el commit
+        run: node scripts/package-plugin.cjs HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trafitambo-landing-${{ github.sha }}
+          path: dist/*.zip
+          if-no-files-found: error
