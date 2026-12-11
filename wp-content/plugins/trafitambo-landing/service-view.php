@@ -67,7 +67,7 @@ $contact  = trafitambo_catalog_escape( trafitambo_service_link( 'contacto' ) );
 						<a href="tel:+525553999033;ext=185">55 5399 9033, ext. 185</a>
 					</div>
 				</div>
-				<div class="tl-service-card">
+				<div class="tl-service-card" data-tl-service-fragment="rastreo">
 					<?php if ( isset( $result['status'] ) ) : ?>
 						<div class="tl-service-message" role="status">
 							<p>Estado actual</p>
@@ -98,6 +98,7 @@ $contact  = trafitambo_catalog_escape( trafitambo_service_link( 'contacto' ) );
 			<section class="tl-shell tl-service-content tl-service-columns tl-contact-columns" id="formulario" aria-labelledby="tl-contact-title">
 				<div class="tl-service-card">
 					<h2 id="tl-contact-title" data-tl-text="Título del formulario">Escríbenos.</h2>
+					<div class="tl-service-form-content" data-tl-service-fragment="contacto">
 					<?php if ( $live && 'enviado' === ( $_GET['mensaje'] ?? '' ) ) : ?><p class="tl-service-message" role="status">Recibimos tu mensaje.</p><?php endif; ?>
 					<?php if ( isset( $result['error'] ) ) : ?><p class="tl-service-error" role="alert"><?php echo trafitambo_catalog_escape( $result['error'] ); ?></p><?php endif; ?>
 					<form class="tl-service-form" action="<?php echo $link; ?>#formulario" method="post">
@@ -113,6 +114,7 @@ $contact  = trafitambo_catalog_escape( trafitambo_service_link( 'contacto' ) );
 						<button class="tl-button tl-button-orange" type="submit"<?php echo $live ? '' : ' disabled'; ?>>Enviar mensaje</button>
 						<?php if ( ! $live ) : ?><p>El envío del formulario está disponible en WordPress.</p><?php endif; ?>
 					</form>
+					</div>
 				</div>
 				<div class="tl-contact-info">
 					<p class="tl-kicker">Multiseñal</p>

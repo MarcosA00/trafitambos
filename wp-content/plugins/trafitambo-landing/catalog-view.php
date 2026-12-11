@@ -42,6 +42,10 @@ function trafitambo_asset_url( $file ) {
 }
 
 function trafitambo_service_link( $route ) {
+	$id = function_exists( 'trafitambo_native_service_document' ) ? trafitambo_native_service_document( $route ) : 0;
+	if ( $id ) {
+		return get_permalink( $id );
+	}
 	return function_exists( 'home_url' ) ? trafitambo_catalog_root( $route . '/' ) : trafitambo_catalog_link( $route );
 }
 

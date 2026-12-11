@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Trafitambo Landing
  * Description: Portada de Trafitambos con una demostración del modelo Solar vinculada al desplazamiento.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Text Domain: trafitambo-landing
  */
 
@@ -12,6 +12,7 @@ require_once __DIR__ . '/checkout.php';
 require_once __DIR__ . '/service-actions.php';
 require_once __DIR__ . '/wp-view.php';
 require_once __DIR__ . '/elementor-layouts.php';
+require_once __DIR__ . '/native-services.php';
 
 function trafitambo_landing_cart_link() {
 	if ( ! function_exists( 'wc_get_cart_url' ) ) {
@@ -93,6 +94,10 @@ add_filter(
 	'template_include',
 	static function ( $template ) {
 		if ( isset( $_GET['elementor-preview'] ) || is_preview() ) {
+			return $template;
+		}
+		$native_service = trafitambo_native_service_document( trafitambo_service_route() );
+		if ( $native_service && $native_service === get_queried_object_id() ) {
 			return $template;
 		}
 		if ( trafitambo_uses_elementor_home() && ! isset( trafitambo_layout_documents()[''] ) ) {

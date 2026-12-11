@@ -60,6 +60,7 @@
 .tl-service-card > .tl-button { margin-top: 1.25rem; }
 h1 + .tl-service-card { margin-top: 1.5rem; max-width: 38rem; }
 .tl-service-card h2 { margin-bottom: 1.25rem; }
+.tl-service-form-content { display: contents; }
 .tl-service-form,
 .tl-service-fields { display: grid; gap: .85rem; }
 .tl-service-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

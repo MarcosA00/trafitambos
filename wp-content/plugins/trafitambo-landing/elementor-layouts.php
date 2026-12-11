@@ -108,6 +108,12 @@ function trafitambo_layout_documents( $refresh = false ) {
 		$route = 'inicio' === $key ? '' : $key;
 		$documents[ $route ] ??= $post->ID;
 	}
+	foreach ( TRAFITAMBO_NATIVE_SERVICES as $route ) {
+		$id = trafitambo_native_service_document( $route );
+		if ( $id ) {
+			$documents[ $route ] = $id;
+		}
+	}
 	return $documents;
 }
 
@@ -242,7 +248,9 @@ function trafitambo_layout_preview_parts() {
 }
 
 add_action( 'wp_enqueue_scripts', static function () {
-	if ( ! is_singular() || ( ! isset( $_GET['elementor-preview'] ) && ! is_preview() && ! is_singular( 'elementor_library' ) ) ) {
+	$id = get_queried_object_id();
+	$native_service = $id && '1' === get_post_meta( $id, '_trafitambo_native_service', true );
+	if ( ! is_singular() || ( ! $native_service && ! isset( $_GET['elementor-preview'] ) && ! is_preview() && ! is_singular( 'elementor_library' ) ) ) {
 		return;
 	}
 	$parts = trafitambo_layout_preview_parts();
@@ -254,6 +262,10 @@ add_action( 'wp_enqueue_scripts', static function () {
 		wp_enqueue_style( 'trafitambo-' . $file, trafitambo_asset_url( $file ), array(), null );
 	}
 	wp_enqueue_style( 'trafitambo-elementor-layouts', trafitambo_asset_url( 'elementor-layouts.css' ), array(), null );
+	if ( $native_service ) {
+		wp_enqueue_style( 'trafitambo-native-services', trafitambo_asset_url( 'native-services.css' ), array( 'trafitambo-service.css' ), null );
+		wp_enqueue_script( 'trafitambo-landing', trafitambo_asset_url( 'landing.js' ), array(), null, true );
+	}
 	add_filter( 'body_class', static fn( $classes ) => array_merge( $classes, array( 'tl-body' ) ) );
 }, 30 );
 

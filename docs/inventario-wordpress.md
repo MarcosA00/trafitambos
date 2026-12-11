@@ -49,3 +49,5 @@ Los títulos, textos y algunas imágenes se pueden cambiar desde **Herramientas 
 Al migrar un documento, identifica primero cualquier página o producto de WooCommerce que ya tenga su ruta. Conserva su ID, SEO, revisiones y datos comerciales. Usa un permalink para las nuevas páginas y una redirección individual si cambia la URL pública. Los enlaces de familias siguen apuntando al catálogo general con el filtro activado y Luz sincronizada sigue enlazada como sección de Inicio. [Datos nativos de Elementor](https://developers.elementor.com/docs/data-structure/)
 
 La validación nativa requiere abrir cada documento y comprobar que Yoast analiza el contenido editorial guardado en sus widgets. Los componentes dinámicos con texto propio pueden necesitar la API de análisis si ese texto visible queda fuera de la integración. [API de análisis de contenido de Yoast](https://developer.yoast.com/customization/yoast-seo/adding-custom-data-analysis/)
+
+La primera migración nativa cubre Envíos y Contacto y está documentada en [Migración de páginas de servicio](migracion-servicios.md).
